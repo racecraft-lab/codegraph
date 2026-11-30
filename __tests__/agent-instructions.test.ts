@@ -21,7 +21,8 @@ const scopes = [
   '.specify',
 ];
 
-const agentNames = ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md'] as const;
+const agentNames = ['AGENTS.md', 'CLAUDE.md'] as const;
+const instructionFilePattern = /^(AGENTS|CLAUDE|GEMINI)\.md$/;
 
 function repoPath(...parts: string[]): string {
   return path.join(repoRoot, ...parts);
@@ -45,7 +46,7 @@ function walk(dir: string, results: string[]): void {
       walk(fullPath, results);
       continue;
     }
-    if (agentNames.includes(entry.name as (typeof agentNames)[number])) {
+    if (instructionFilePattern.test(entry.name)) {
       results.push(path.relative(repoRoot, fullPath));
     }
   }
@@ -69,14 +70,11 @@ describe('repository agent instructions', () => {
       expect(agentsStat.isSymbolicLink()).toBe(false);
       expect(agentsStat.isFile()).toBe(true);
 
-      for (const wrapper of ['CLAUDE.md', 'GEMINI.md']) {
-        const wrapperPath = repoPath(scope, wrapper);
-        const wrapperContent = fs.readFileSync(wrapperPath, 'utf8');
-        const wrapperStat = fs.lstatSync(wrapperPath);
-        expect(wrapperStat.isSymbolicLink()).toBe(false);
-        expect(wrapperStat.isFile()).toBe(true);
-        expect(wrapperContent).toBe('@AGENTS.md\n');
-      }
+      const wrapperPath = repoPath(scope, 'CLAUDE.md');
+      const wrapperStat = fs.lstatSync(wrapperPath);
+      expect(wrapperStat.isSymbolicLink()).toBe(false);
+      expect(wrapperStat.isFile()).toBe(true);
+      expect(read(scope, 'CLAUDE.md')).toBe('@AGENTS.md\n');
     }
   });
 

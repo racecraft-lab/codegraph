@@ -1,7 +1,7 @@
 # CodeGraph Agent Guide
 
-`AGENTS.md` is the canonical instruction source for this repository. `CLAUDE.md`
-and `GEMINI.md` are wrappers only and must contain exactly `@AGENTS.md`.
+`AGENTS.md` is the canonical instruction source for this repository. Each
+`CLAUDE.md` must contain exactly `@AGENTS.md`.
 
 ## Project Capsule
 

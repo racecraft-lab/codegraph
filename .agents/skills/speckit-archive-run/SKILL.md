@@ -315,7 +315,7 @@ future-work sections only when the implementation evidence proves completion.
 
 ### 6.3 Agent Instruction Files
 
-Do not update `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`. Record active
+Do not update `AGENTS.md` or `CLAUDE.md`. Record active
 technologies, project structure, commands, recent changes, and gotchas in
 `.specify/memory/plan.md`, `.specify/memory/spec.md`, or the archive report.
 

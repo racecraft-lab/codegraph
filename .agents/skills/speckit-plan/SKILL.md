@@ -153,7 +153,7 @@ Command ends after Phase 2 planning. Report branch, IMPL_PLAN path, and generate
    - Keep this artifact as a validation/run guide; implementation details belong in `tasks.md` and the implementation phase
 
 4. **Agent instruction files**:
-   - Do not update `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`.
+   - Do not update `AGENTS.md` or `CLAUDE.md`.
    - Keep the plan reference in the implementation plan and workflow artifacts.
 
 **Output**: data-model.md, /contracts/*, quickstart.md
